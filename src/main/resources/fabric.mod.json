@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "pulsex",
+  "version": "${version}",
+  "name": "PULSE X",
+  "description": "Purple-themed client-side visual menu for Minecraft.",
+  "authors": ["PULSE X"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.pulsex.client.PulseXClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
