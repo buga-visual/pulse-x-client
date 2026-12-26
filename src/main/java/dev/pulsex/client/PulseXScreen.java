@@ -13,7 +13,7 @@ public final class PulseXScreen extends Screen {
         super(Component.literal("PULSE X"));
     }
 
-    @Override
+    @id86240433 (@Override)
     protected void init() {
         int panelWidth = 250;
         int left = (this.width - panelWidth) / 2;
@@ -37,9 +37,10 @@ public final class PulseXScreen extends Screen {
         return Component.literal(name + ": " + (enabled ? "ON" : "OFF"));
     }
 
-    @Override
+    @id86240433 (@Override)
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        this.renderBackground(graphics, mouseX, mouseY, delta);
+        // Обычный тёмный фон без размытия
+        graphics.fill(0, 0, this.width, this.height, 0x99080012);
 
         int panelWidth = 250;
         int panelHeight = 190;
@@ -48,14 +49,23 @@ public final class PulseXScreen extends Screen {
 
         graphics.fill(left, top, left + panelWidth, top + panelHeight, 0xEE151020);
         graphics.fill(left, top, left + panelWidth, top + 3, 0xFFB45CFF);
-        graphics.drawCenteredString(this.font, Component.literal("P U L S E  X"), this.width / 2, top + 18, 0xFFE6CCFF);
-        graphics.drawCenteredString(this.font, Component.literal("VISUAL CLIENT"), this.width / 2, top + 38, 0xFFBCA8D8);
-        graphics.drawCenteredString(this.font, Component.literal("Right Shift  •  Open menu"), this.width / 2, top + 170, 0xFF9A8AAE);
+
+        graphics.drawCenteredString(this.font,
+                Component.literal("P U L S E  X"),
+                this.width / 2, top + 18, 0xFFE6CCFF);
+
+        graphics.drawCenteredString(this.font,
+                Component.literal("VISUAL CLIENT"),
+                this.width / 2, top + 38, 0xFFBCA8D8);
+
+        graphics.drawCenteredString(this.font,
+                Component.literal("Right Shift  •  Open menu"),
+                this.width / 2, top + 170, 0xFF9A8AAE);
 
         super.render(graphics, mouseX, mouseY, delta);
     }
 
-    @Override
+    @id86240433 (@Override)
     public boolean isPauseScreen() {
         return false;
     }
